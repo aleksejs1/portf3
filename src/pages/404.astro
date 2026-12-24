@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { content } from '../data/content';
+import { locales } from '../data/site';
+---
+
+<Layout title="404 | Aleksejs Kovaļovs" description={content.en.notFound.text} locale="en">
+  <main class="wrap py-20">
+    <h1 class="display text-7xl text-accent">404</h1>
+    <ul class="mt-8 border-t border-ink max-w-xl">
+      {locales.map((l) => (
+        <li lang={l.code} class="border-b border-line py-4">
+          {content[l.code].notFound.text} <a href={l.path} class="link font-semibold">{content[l.code].notFound.link}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Layout>

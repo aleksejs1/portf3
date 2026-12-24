@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Signals from './Signals.astro';
+import Cases from './Cases.astro';
+import Process from './Process.astro';
+import Ownership from './Ownership.astro';
+import Background from './Background.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import { content } from '../../data/content';
+import type { Locale } from '../../data/content/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = content[locale];
+---
+
+<Layout title={t.meta.title} description={t.meta.description} locale={locale}>
+  <Header t={t} locale={locale} />
+  <main id="main" class="flex-1">
+    <Hero t={t} />
+    <Signals t={t} />
+    <Cases t={t} />
+    <Process t={t} />
+    <Ownership t={t} />
+    <Background t={t} />
+    <Contact t={t} />
+  </main>
+  <Footer t={t} />
+</Layout>

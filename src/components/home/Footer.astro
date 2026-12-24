@@ -1,0 +1,17 @@
+---
+import { person } from '../../data/site';
+import type { SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { footer } = Astro.props.t;
+---
+
+<footer class="py-8 border-t border-ink text-base text-muted">
+  <div class="wrap flex flex-col sm:flex-row justify-between gap-4">
+    <span>&copy; {new Date().getFullYear()} {person.name}. {footer.tagline}.</span>
+    <a href="#top" class="link">{footer.top}</a>
+  </div>
+</footer>
