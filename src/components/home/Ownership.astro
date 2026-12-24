@@ -27,8 +27,8 @@ const { ownership } = Astro.props.t;
       <div class="mt-10 border-t border-ink pt-5">
         <p class="max-w-prose">{ownership.proof}</p>
         <p class="mt-3 flex flex-wrap gap-x-7 gap-y-1 font-semibold">
-          <a href={proofLinks.decisions} target="_blank" rel="noopener noreferrer" class="link">{ownership.decisionsLabel}</a>
           <a href={proofLinks.contributing} target="_blank" rel="noopener noreferrer" class="link">{ownership.contributingLabel}</a>
+          <a href={proofLinks.decisions} target="_blank" rel="noopener noreferrer" class="link">{ownership.decisionsLabel}</a>
         </p>
       </div>
     </div>

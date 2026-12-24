@@ -47,7 +47,7 @@ export const cvData: CvData = {
   title: 'Software Engineer and Engineering Manager',
   location: 'Riga, Latvia',
   contacts: [
-    { label: 'aleks4444@inbox.lv', url: 'mailto:aleks4444@inbox.lv' },
+    { label: 'aleksejs0@gmail.com', url: 'mailto:aleksejs0@gmail.com' },
     { label: '+371 26185369', url: 'tel:+37126185369' },
     { label: 'kovalovs.lv', url: 'https://kovalovs.lv' },
     { label: 'linkedin.com/in/kovalovs-lv', url: 'https://www.linkedin.com/in/kovalovs-lv' },
@@ -62,12 +62,12 @@ export const cvData: CvData = {
       company: 'Mapon',
       about: 'Fleet telematics and IoT, 400,000+ connected devices',
       points: [
-        'Lead a team of seven and agree shared technical standards with nine other teams.',
+        'Lead a team of seven and align on shared technical standards with nine other teams.',
         'Introduced AI into the team’s daily work, from task analysis and coding to review, testing and reporting. Run workshops for engineers.',
         'Introduced end-to-end tests and automated front-end builds, removing manual merge locks that could last a day.',
         'Brought documentation into one place and introduced written architecture decisions.',
         'Plan quarterly goals with product and company management. Hold regular 1-on-1s and conduct exit interviews for the IT department.',
-        'Still work in the code: customer issues, log analysis and memory leaks in a large legacy system.'
+        'Stay hands-on in the code: debugging customer issues, log analysis and memory leaks in a large legacy system.'
       ]
     },
     {
@@ -77,7 +77,7 @@ export const cvData: CvData = {
       about: 'National email service and web portal with millions of users',
       points: [
         'Led projects across backend, front-end, system administration and QA, including architecture migrations and infrastructure upgrades.',
-        'Led the connection of language models to spam filtering on the company’s own hardware, so that email content stayed in-house.',
+        'Led the integration of self-hosted language models into spam filtering on the company’s own hardware, so that email content stayed in-house.',
         'Guided the training of a neural network that separates real new users from bots and fraudsters.',
         'Led prototypes of an email translator and a support assistant that answers from internal documentation.'
       ]

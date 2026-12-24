@@ -37,9 +37,12 @@ const links = [
         {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener noreferrer" class="link">{l.label}</a></li>)}
       </ul>
     </div>
-    <ol class="lg:col-span-5 self-end border-t border-ink">
-      {contact.prompts.map((p) => <li class="border-b border-line pt-4 pb-10">{p}</li>)}
-    </ol>
+    <div class="lg:col-span-5 self-end">
+      <p class="text-base text-muted mb-3">{contact.promptsLabel}</p>
+      <ol class="border-t border-ink">
+        {contact.prompts.map((p) => <li class="border-b border-line pt-4 pb-8">{p}</li>)}
+      </ol>
+    </div>
   </div>
 </section>
 

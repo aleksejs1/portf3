@@ -57,7 +57,11 @@ const description = `CV of ${cv.name}: ${cv.title}, ${cv.location}.`;
         <ul class="list">
           {cv.products.map((p) => (
             <li>
-              <strong>{p.name}</strong>{p.link && p.link.label !== p.name && <> (<a href={p.link.url} class="link">{p.link.label}</a>)</>}. {p.text}
+              {p.link && p.link.label === p.name ? (
+                <strong><a href={p.link.url} target="_blank" rel="noopener noreferrer" class="link">{p.name}</a></strong>
+              ) : (
+                <><strong>{p.name}</strong>{p.link && <> (<a href={p.link.url} target="_blank" rel="noopener noreferrer" class="link">{p.link.label}</a>)</>}</>
+              )}. {p.text}
             </li>
           ))}
         </ul>

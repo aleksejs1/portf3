@@ -25,7 +25,8 @@ const { hero } = Astro.props.t;
   </div>
   <div class="lg:col-span-4">
     <Image src={profilePhoto} alt={hero.photoAlt} width={960} format="webp" quality={88} loading="eager" class="w-full aspect-[5/6] lg:aspect-square object-cover object-[50%_45%]" />
-    <dl class="mt-4 border-t border-ink">
+    <p class="mt-3 text-base text-muted">{hero.location}</p>
+    <dl class="mt-3 border-t border-ink">
       {hero.facts.map((f) => (
         <div class="flex items-baseline justify-between gap-6 border-b border-line py-2">
           <dt class="text-muted text-base">{f.label}</dt>

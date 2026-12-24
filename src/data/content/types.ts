@@ -65,7 +65,7 @@ export interface SiteContent {
   process: SectionHead & { steps: TextItem[]; phases: [Phase, Phase] };
   ownership: SectionHead & { items: TextItem[]; proof: string; contributingLabel: string; decisionsLabel: string; notTitle: string; notLead: string; notItems: string[] };
   background: SectionHead & { items: CareerItem[]; cvLabel: string; writing: string; writingLabel: string };
-  contact: SectionHead & { prompts: string[]; emailLabel: string; emailSubject: string; copyLabel: string; copiedLabel: string };
+  contact: SectionHead & { promptsLabel: string; prompts: string[]; emailLabel: string; emailSubject: string; copyLabel: string; copiedLabel: string };
   footer: { tagline: string; top: string };
   notFound: { text: string; link: string };
 }
