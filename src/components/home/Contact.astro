@@ -1,0 +1,65 @@
+---
+import { Copy, Check } from 'lucide-astro';
+import { person } from '../../data/site';
+import type { SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { contact } = Astro.props.t;
+const body = contact.prompts.map((p) => `${p}\n\n`).join('\n');
+const mailto = `mailto:${person.email}?subject=${encodeURIComponent(contact.emailSubject)}&body=${encodeURIComponent(body)}`;
+const links = [
+  { label: 'Telegram', url: person.telegram },
+  { label: 'LinkedIn', url: person.linkedin },
+  { label: 'GitHub', url: person.github }
+];
+---
+
+<section id="contact" class="bg-wash py-20 md:py-28">
+  <div class="wrap grid lg:grid-cols-12 gap-x-10 gap-y-10">
+    <div class="lg:col-span-7">
+      <h2 class="display text-5xl sm:text-6xl lg:text-7xl">{contact.title}</h2>
+      <p class="mt-5 text-muted max-w-prose">{contact.lead}</p>
+      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href={mailto} class="button">{contact.emailLabel}</a>
+        <span class="inline-flex items-center gap-1">
+          <span class="font-semibold">{person.email}</span>
+          <button id="copy-email" type="button" data-email={person.email} aria-label={contact.copyLabel} class="p-2 text-muted hover:text-accent transition-colors">
+            <Copy class="w-5 h-5" id="copy-icon" />
+            <Check class="w-5 h-5 hidden" id="check-icon" />
+          </button>
+          <span id="copy-status" role="status" class="text-base text-accent" data-copied={contact.copiedLabel}></span>
+        </span>
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+        {links.map((l) => <li><a href={l.url} target="_blank" rel="noopener noreferrer" class="link">{l.label}</a></li>)}
+      </ul>
+    </div>
+    <ol class="lg:col-span-5 self-end border-t border-ink">
+      {contact.prompts.map((p) => <li class="border-b border-line pt-4 pb-10">{p}</li>)}
+    </ol>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('copy-email');
+  const status = document.getElementById('copy-status');
+
+  const setCopied = (copied: boolean): void => {
+    document.getElementById('copy-icon')?.classList.toggle('hidden', copied);
+    document.getElementById('check-icon')?.classList.toggle('hidden', !copied);
+    if (status) status.textContent = copied ? (status.dataset.copied ?? '') : '';
+  };
+
+  btn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.email ?? '');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (e) {
+      console.error(e);
+    }
+  });
+</script>

@@ -1,6 +1,6 @@
-# Aleksejs Kovaļovs — Executive Portfolio
+# kovalovs.lv
 
-> **High-performance, minimal portfolio for an Engineering Leader & CTO Candidate.**  
+> **Site of Aleksejs Kovaļovs: custom software that companies own.** English, Latvian and Russian.  
 > Built with **Astro 5**, **Tailwind CSS**, and **TypeScript**.
 
 [![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE.svg?style=flat&logo=astro&logoColor=white)](https://astro.build)
@@ -10,19 +10,16 @@
 
 ---
 
-## 🧭 Overview & Strategic Positioning
+## 🧭 Overview
 
-This portfolio is deliberately designed for the transition into a **Chief Technology Officer (CTO)** or **VP of Engineering** role:
-- **The 5-Second Pitch:** Immediately communicates a mature engineering leader with 17+ years in tech, proven people management expertise, and domain depth across Core Banking and IoT telematics.
-- **The Leadership Shift:** Highlights the deliberate January 2022 transition from 10+ years of high-load backend engineering into people and technical leadership.
-- **Hands-on Proof:** Showcases custom tools created for leadership practices ([`encrypted1on1`](https://github.com/aleksejs1/encrypted1on1), [`ari`](https://github.com/aleksejs1/ari)), modern web platforms ([`minimalist.lv`](https://minimalist.lv), [`4m.lv`](https://4m.lv)), and an interactive searchable archive of 20+ historical projects.
+The site speaks to business owners: which problems custom software solves, what has been built, how the work goes, and who owns the result. `/` is English, `/lv/` Latvian, `/ru/` Russian; `/cv` is the CV in English.
 
 ---
 
 ## 🛠️ Tech Stack
 
 - **Framework:** [Astro 5](https://astro.build) (Zero-JS static generation by default)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com) with `@tailwindcss/typography`
+- **Styling:** [Tailwind CSS](https://tailwindcss.com)
 - **Language:** [TypeScript](https://www.typescriptlang.org) (Strict mode)
 - **Icons:** [Lucide Astro](https://lucide.dev)
 - **Image Optimization:** Built-in Astro Assets powered by [Sharp](https://sharp.pixelplumbing.com/) (auto WebP conversion)
@@ -100,27 +97,15 @@ portf3/
 │   ├── favicon.svg               # Sleek monogram favicon
 │   └── profile.jpg               # Fallback profile portrait
 ├── src/
-│   ├── assets/                   # Processed assets (optimized by Sharp)
-│   │   └── profile.jpg           # Studio portrait of Aleksejs
-│   ├── components/               # Astro UI Components
-│   │   ├── Header.astro          # Floating frosted-glass navigation bar
-│   │   ├── Hero.astro            # 5-second pitch, stats chips & portrait card
-│   │   ├── Philosophy.astro      # 3 core leadership pillars
-│   │   ├── ExperienceTimeline.astro # Career journey & watershed banner
-│   │   ├── ProjectsShowcase.astro   # Categorized projects & live archive search
-│   │   ├── Articles.astro        # Habr articles & writing highlights
-│   │   ├── ContactCTA.astro      # Direct email with copy button, social links
-│   │   └── Footer.astro          # Clean minimal tech disclosure
-│   ├── data/                     # Strictly typed data sources
-│   │   ├── experience.ts         # Career history & civic governance
-│   │   ├── philosophy.ts         # Leadership pillars & actionable principles
-│   │   └── projects.ts           # Curated & archive projects catalogs
-│   ├── layouts/
-│   │   └── Layout.astro          # HTML shell, SEO, OpenGraph, fonts, ambient glows
-│   ├── styles/
-│   │   └── global.css            # Tailwind directives, custom scrollbars
-│   └── pages/
-│       └── index.astro           # Executive One-Pager entrypoint
+│   ├── assets/                   # Portrait and product screenshots (optimized by Sharp)
+│   ├── components/home/          # Sections of the home page
+│   ├── data/
+│   │   ├── content/              # All copy: en.ts, lv.ts, ru.ts, shape in types.ts
+│   │   ├── site.ts               # Contacts, locales, project links and tech
+│   │   └── cv.ts                 # CV content
+│   ├── layouts/Layout.astro      # HTML shell, SEO, hreflang, fonts
+│   ├── styles/global.css
+│   └── pages/                    # index, lv/, ru/, cv
 ├── astro.config.mjs              # Astro configuration
 ├── tailwind.config.mjs           # Tailwind theme configuration
 ├── tsconfig.json                 # TypeScript strict configuration
@@ -133,16 +118,10 @@ portf3/
 
 ## 📝 How to Update Content
 
-All content is cleanly separated from UI components and resides in `src/data/`:
-
-1. **Work Experience & Milestones:**  
-   Edit `src/data/experience.ts` to add new roles, update company descriptions, or adjust highlights.
-2. **Projects & Open Source:**  
-   Edit `src/data/projects.ts` to add new flagship tools or historical projects.
-3. **Leadership Philosophy:**  
-   Edit `src/data/philosophy.ts` to adjust leadership pillars and management principles.
-4. **Profile Photo:**  
-   Replace `src/assets/profile.jpg` (Astro automatically optimizes and generates WebP versions on build).
+1. **Copy:** edit `src/data/content/en.ts`, `lv.ts` and `ru.ts` together. The shared type makes a missing field a build error.
+2. **Links, tech, dates, contacts:** `src/data/site.ts`.
+3. **CV:** `src/data/cv.ts`.
+4. **Images:** `src/assets/`.
 
 ---
 

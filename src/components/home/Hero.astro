@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import profilePhoto from '../../assets/profile.jpg';
+import type { SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { hero } = Astro.props.t;
+---
+
+<section class="wrap pt-10 pb-16 md:pt-16 md:pb-24 grid lg:grid-cols-12 gap-x-12 gap-y-12">
+  <div class="lg:col-span-8">
+    <h1 class="display text-[clamp(2.75rem,6.6vw,5.3rem)] !leading-none">
+      <span class="block">{hero.titleStart}</span>
+      <span class="block text-accent">{hero.titleAccent}</span>
+    </h1>
+    <p class="mt-8 md:mt-10 text-2xl sm:text-[1.75rem] leading-snug max-w-[40ch]">{hero.lead}</p>
+    <p class="mt-5 text-muted max-w-prose">{hero.support}</p>
+    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a href="#contact" class="button">{hero.primaryCta}</a>
+      <a href="#work" class="link font-semibold">{hero.secondaryCta}</a>
+    </div>
+  </div>
+  <div class="lg:col-span-4">
+    <Image src={profilePhoto} alt={hero.photoAlt} width={960} format="webp" quality={88} loading="eager" class="w-full aspect-[5/6] lg:aspect-square object-cover object-[50%_45%]" />
+    <dl class="mt-4 border-t border-ink">
+      {hero.facts.map((f) => (
+        <div class="flex items-baseline justify-between gap-6 border-b border-line py-2">
+          <dt class="text-muted text-base">{f.label}</dt>
+          <dd class="font-display font-bold text-2xl leading-none whitespace-nowrap">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

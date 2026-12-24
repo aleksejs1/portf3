@@ -1,0 +1,46 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import type { SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { process } = Astro.props.t;
+const [build, support] = process.phases;
+---
+
+<section id="process" class="bg-wash py-20 md:py-28">
+  <div class="wrap">
+    <SectionHeading title={process.title} lead={process.lead} />
+
+    <!-- The shape of the engagement: a tall, short build and a long, thin support line -->
+    <div class="hidden md:grid grid-cols-12 items-end border-b-2 border-ink" aria-hidden="true">
+      <div class="col-span-4 h-56 bg-accent"></div>
+      <div class="col-span-8 h-5 bg-accent/35"></div>
+    </div>
+    <div class="grid md:grid-cols-12 gap-y-12">
+      {[build, support].map((phase, i) => (
+        <div class:list={[i === 0 ? 'md:col-span-4 md:pr-8' : 'md:col-span-8 md:pl-8 md:border-l border-line', 'pt-6']}>
+          <div class:list={['md:hidden bg-accent mb-5', i === 0 ? 'h-24 w-1/2' : 'h-3 w-full opacity-40']} aria-hidden="true"></div>
+          <h3 class="font-display font-extrabold text-4xl leading-none">{phase.name}</h3>
+          <p class="mt-2 font-semibold text-accent">{phase.tempo}</p>
+          <p class="mt-4 max-w-prose">{phase.text}</p>
+          <ul class="mt-4 text-muted list-disc pl-5 space-y-1">
+            {phase.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <ol class="mt-16 md:mt-20 border-t border-ink">
+      {process.steps.map((step, i) => (
+        <li class="grid grid-cols-[2.5rem_1fr] md:grid-cols-12 gap-x-4 md:gap-x-10 gap-y-1 border-b border-line py-4 items-baseline">
+          <span class="md:col-span-1 font-display font-bold text-2xl text-accent">{i + 1}</span>
+          <h3 class="md:col-span-4 font-display font-bold text-2xl leading-tight">{step.title}</h3>
+          <p class="col-start-2 md:col-start-auto md:col-span-7 text-muted">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

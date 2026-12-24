@@ -3,31 +3,58 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --paper: 255 255 255;
+    --wash: 243 245 243;
+    --ink: 20 24 22;
+    --muted: 88 97 92;
+    --line: 208 214 210;
+    --accent: 0 102 61;
+    --accent-ink: 255 255 255;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --paper: 19 22 21;
+    --wash: 29 34 32;
+    --ink: 236 240 237;
+    --muted: 160 170 164;
+    --line: 58 66 62;
+    --accent: 104 205 150;
+    --accent-ink: 12 28 20;
+  }
+
   html {
     scroll-behavior: smooth;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  body {
-    @apply bg-zinc-950 text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200;
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Custom scrollbar for modern feel */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+@layer components {
+  .wrap {
+    @apply max-w-[76rem] mx-auto px-5 sm:px-8;
+  }
 
-::-webkit-scrollbar-track {
-  background: #09090b;
-}
+  .display {
+    @apply font-display font-extrabold tracking-[-0.01em] leading-[0.98] text-balance;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 4px;
-}
+  .link {
+    @apply underline underline-offset-4 decoration-1 decoration-line hover:decoration-accent hover:text-accent transition-colors;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  .button {
+    @apply inline-block bg-accent text-accent-ink px-6 py-3.5 text-lg font-semibold hover:opacity-90 transition-opacity;
+  }
 }

@@ -1,49 +1,42 @@
 # AGENTS.md — AI Developer & Agent Guidelines
 
 > **Target Audience:** AI Coding Assistants (Antigravity, Cursor, Claude Code, GitHub Copilot, Windsurf) and human contributors.  
-> **Project:** Executive Portfolio for **Aleksejs Kovaļovs** (Engineering Leader & CTO Candidate).  
+> **Project:** Site of **Aleksejs Kovaļovs**, who builds custom software that companies own.  
 > **Repository:** `kovalovs2`
 
 ---
 
-## 1. Core Positioning & Strategic Narrative
+## 1. Core Positioning
 
-When modifying text, copy, or visual components, you **must strictly adhere** to the following executive narrative:
+The reader is a business owner or manager, not a recruiter. The site answers: which problem can he solve, and why trust him?
 
-1. **The 5-Second Executive Rule:**
-   - The site is an **Executive Profile for a CTO / VP of Engineering / Head of Engineering** position.
-   - It is **NEVER** a junior portfolio, a student showcase, or a freelancer agency website.
-   - The tone must be authoritative, pragmatic, empathetic, and grounded in real-world business outcomes.
-
-2. **The Career Watershed (January 2022):**
-   - **Phase 1 (2011 — 2021):** Deep backend engineering foundation (5.5 years in Core Banking at DNB Bank + 5 years high-load backend at inbox.lv).
-   - **Phase 2 (2022 — Present):** Deliberate transition to people and technical leadership (Technical Project Manager at inbox.lv, Engineering Manager at Mapon).
-   - **The Synthesis:** Aleksejs leads technical teams effectively *because* he has deep engineering roots. He speaks the language of engineers without micromanaging, while speaking the language of business (P&L, delivery velocity, risk mitigation) to executives.
-
-3. **Pet Projects as Architectural Proof:**
-   - Pet projects are **not** hobbies to fill a resume. They prove that moving into management was a deliberate choice to scale impact, not an escape from obsolete technical skills.
-   - Flagship projects focus on management tools (`encrypted1on1`, `ari`, `obsidian-contact-sync-plugin`) and modern zero-bloat web architectures (`minimalist.lv`, `4m.lv`).
+1. **Promise:** custom software built around the company and owned by it, so it does not depend on vendors.
+2. **Model:** a short, intense build with an agreed scope and price, then inexpensive support (security updates, monitoring, small fixes).
+3. **Ownership includes independence from the author:** the client holds the code, data and access; documentation and tests allow handover.
+4. **Honesty:** say when building is the wrong choice. No "any software" promises, no numbers that cannot be checked.
+5. **Discretion:** no job-seeking wording, and no statement about whether he works as an employee or through a company. Private projects are described only in general terms.
+6. **Languages:** English, Latvian and Russian carry the same content. Change all three together.
 
 ---
 
 ## 2. Technical Stack & Architectural Constraints
 
 - **Astro 5 (`output: "static"`):**
-  - Keep the site **Zero-JS by default**. Only use client scripts for essential progressive enhancements (e.g., mobile menu toggle, real-time archive search filter, email clipboard copy).
+  - Keep the site **Zero-JS by default**. Only use client scripts for essential progressive enhancements (mobile menu, theme switch, email copy).
   - Do not introduce heavy client frameworks (React, Vue) unless explicitly requested.
 
 - **Content & Data Separation:**
   - **Never hardcode portfolio content** directly into `.astro` UI components.
-  - All career history, projects, and leadership philosophy belong in `src/data/`:
-    - `src/data/experience.ts` — Work experience and civic leadership.
-    - `src/data/projects.ts` — Curated flagships and historical archive projects.
-    - `src/data/philosophy.ts` — Leadership pillars and principles.
+  - `src/data/content/{en,lv,ru}.ts` — all copy, one shape defined in `types.ts`.
+  - `src/data/site.ts` — contacts, locales, project links, tech and dates.
+  - `src/data/cv.ts` — the CV (`/cv`, English).
 
-- **Tailwind CSS & Styling Conventions:**
-  - Modern, minimalist *Executive Tech* aesthetic (inspired by Linear, Vercel, Stripe).
-  - Dark mode by default (`class="dark"` on `<html>`, background `bg-zinc-950`, text `text-zinc-100`).
-  - Palette: Neutral zinc backgrounds, Indigo primary accents (`#6366f1`), Emerald highlights for status/metrics (`#22c55e`), Sky for secondary accents.
-  - Accessible focus outlines and responsive layouts (mobile, tablet, desktop).
+- **Styling:**
+  - Use the colour tokens from `src/styles/global.css` (`paper`, `wash`, `ink`, `muted`, `line`, `accent`), never raw palette colours, so both themes work.
+  - White by default; dark theme through the switch in the header, remembered in `localStorage`.
+  - The look is a business document: rules and tables, square corners, large product screenshots, one green accent. No rounded card grids, gradients, glows, badges or stat tiles.
+  - Self-hosted fonts: Sofia Sans for text, Sofia Sans Condensed for headings. No Google Fonts requests on the home pages.
+  - `/cv` keeps its own print styles.
 
 - **Strict TypeScript:**
   - Strict mode enabled (`extends: "astro/tsconfigs/strict"`).

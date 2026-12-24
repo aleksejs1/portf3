@@ -1,3 +1,5 @@
+const token = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
@@ -5,21 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        accent: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-        },
+        paper: token('paper'),
+        wash: token('wash'),
+        ink: token('ink'),
+        muted: token('muted'),
+        line: token('line'),
+        accent: { DEFAULT: token('accent'), ink: token('accent-ink') },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Sofia Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['"Sofia Sans Condensed Variable"', '"Arial Narrow"', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
-      boxShadow: {
-        'glow': '0 0 50px -12px rgba(99, 102, 241, 0.25)',
-      }
     },
   },
   plugins: [],

@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import SectionHeading from './SectionHeading.astro';
+import CaseBody from './CaseBody.astro';
+import amlShot from '../../assets/cases/aml-risk.png';
+import catalogShot from '../../assets/cases/4m-top.png';
+import invoiceShot from '../../assets/cases/4m-invoice.png';
+import encryptedShot from '../../assets/cases/encrypted1on1.png';
+import makersShot from '../../assets/cases/makers.png';
+import { moreLinks } from '../../data/site';
+import type { CaseId, SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+}
+
+const { t } = Astro.props;
+const illustrated: { id: 'encrypted1on1' | 'makers'; shot: ImageMetadata }[] = [
+  { id: 'encrypted1on1', shot: encryptedShot },
+  { id: 'makers', shot: makersShot }
+];
+const plain: CaseId[] = ['receipts', 'zardi', 'ari', 'automation'];
+const frame = 'w-full object-cover object-top border border-line';
+---
+
+<section id="work" class="py-20 md:py-28">
+  <div class="wrap">
+    <SectionHeading title={t.cases.title} lead={t.cases.lead} />
+
+    <article class="border-t border-ink pt-8 md:pt-10">
+      <div class="grid grid-cols-12 items-end mb-10">
+        <Image src={catalogShot} alt={t.cases.shotAlts.catalog} width={1280} format="webp" quality={88} class={`${frame} col-span-12 md:col-span-9 aspect-[4/5] sm:aspect-[16/10] !object-[32%_0] sm:!object-top`} />
+        <Image src={invoiceShot} alt={t.cases.shotAlts.invoice} width={1000} format="webp" quality={88} class={`${frame} hidden md:block md:col-span-5 md:col-start-8 md:-mt-64 relative aspect-[16/11] shadow-[0_12px_40px_rgb(0_0_0/0.16)]`} />
+      </div>
+      <CaseBody t={t} id="4m" size="large" split />
+    </article>
+
+    <article class="mt-20 md:mt-28 border-t border-ink pt-8 md:pt-10 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-6"><CaseBody t={t} id="aml" size="large" /></div>
+      <div class="lg:col-span-6 order-first lg:order-none">
+        <Image src={amlShot} alt={t.cases.shotAlts.aml} width={1165} format="webp" quality={90} class="w-full border border-line object-cover object-left-top aspect-[4/5] sm:aspect-auto" />
+      </div>
+    </article>
+
+    <div class="mt-20 md:mt-28 grid md:grid-cols-2 gap-x-10 gap-y-16 border-t border-ink pt-8 md:pt-10">
+      {illustrated.map(({ id, shot }) => (
+        <article>
+          <Image src={shot} alt={t.cases.shotAlts[id]} width={1160} format="webp" quality={88} class={`${frame} aspect-[16/10] mb-7`} />
+          <CaseBody t={t} id={id} />
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-20 md:mt-28 grid md:grid-cols-2 gap-x-10 gap-y-14 border-t border-ink pt-8 md:pt-10">
+      {plain.map((id) => <article><CaseBody t={t} id={id} /></article>)}
+    </div>
+
+    <div class="mt-20 border-t border-ink pt-6 grid lg:grid-cols-12 gap-x-10 gap-y-4">
+      <div class="lg:col-span-4">
+        <h3 class="font-display font-bold text-2xl">{t.cases.moreTitle}</h3>
+        <p class="mt-2 text-muted text-base">{t.cases.since}</p>
+      </div>
+      <ul class="lg:col-span-8">
+        {moreLinks.map((m) => (
+          <li class="border-b border-line last:border-0 py-3 sm:grid sm:grid-cols-8 gap-6">
+            <a href={m.url} target="_blank" rel="noopener noreferrer" class="link font-semibold sm:col-span-3 justify-self-start">{m.title}</a>
+            <p class="sm:col-span-5 text-muted text-base">{t.cases.more[m.id]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

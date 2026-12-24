@@ -1,0 +1,84 @@
+---
+import { Menu, Moon, Sun, X } from 'lucide-astro';
+import { locales, person } from '../../data/site';
+import type { Locale, SiteContent } from '../../data/content/types';
+
+interface Props {
+  t: SiteContent;
+  locale: Locale;
+}
+
+const { t, locale } = Astro.props;
+const links = [
+  { href: '#work', label: t.nav.cases },
+  { href: '#process', label: t.nav.process },
+  { href: '#ownership', label: t.nav.ownership },
+  { href: '#background', label: t.nav.background },
+  { href: '#contact', label: t.nav.contact }
+];
+---
+
+<a href="#work" class="sr-only focus:not-sr-only focus:absolute focus:bg-paper focus:p-3">{t.nav.skip}</a>
+<header id="top" class="border-b border-ink">
+  <div class="wrap min-h-[4.5rem] flex items-center justify-between gap-2 sm:gap-4">
+    <a href="#top" class="font-display font-extrabold text-lg min-[400px]:text-2xl leading-none whitespace-nowrap">{person.name}</a>
+
+    <nav aria-label={t.nav.main} class="hidden lg:flex items-center gap-7 text-base">
+      {links.map((l) => <a href={l.href} class="hover:text-accent transition-colors whitespace-nowrap">{l.label}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-1 sm:gap-3">
+      <nav class="flex items-center text-base" aria-label={t.nav.language}>
+        {locales.map((l) => (
+          <a
+            href={l.path}
+            hreflang={l.code}
+            lang={l.code}
+            aria-label={l.name}
+            aria-current={l.code === locale ? 'page' : undefined}
+            class:list={['px-1 min-[400px]:px-1.5 py-2', l.code === locale ? 'font-bold underline underline-offset-4 decoration-2 decoration-accent' : 'text-muted hover:text-ink']}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+      <button id="theme-btn" type="button" aria-label={t.nav.theme} title={t.nav.theme} class="p-1.5 min-[400px]:p-2 text-ink hover:text-accent transition-colors">
+        <Moon class="w-5 h-5 dark:hidden" />
+        <Sun class="w-5 h-5 hidden dark:block" />
+      </button>
+      <button id="menu-btn" type="button" aria-label={t.nav.menu} aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-1.5 min-[400px]:p-2 -mr-2">
+        <Menu class="w-6 h-6" id="icon-menu" />
+        <X class="w-6 h-6 hidden" id="icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label={t.nav.main} class="hidden lg:hidden border-t border-line wrap py-3">
+    {links.map((l) => <a href={l.href} class="block py-2.5 font-display font-bold text-2xl">{l.label}</a>)}
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  const setOpen = (open: boolean): void => {
+    menu?.classList.toggle('hidden', !open);
+    document.getElementById('icon-menu')?.classList.toggle('hidden', open);
+    document.getElementById('icon-close')?.classList.toggle('hidden', !open);
+    btn?.setAttribute('aria-expanded', String(open));
+  };
+
+  btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  document.getElementById('theme-btn')?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131615' : '#ffffff');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch (e) {
+      console.error(e);
+    }
+  });
+</script>
