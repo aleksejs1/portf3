@@ -25,7 +25,7 @@ export const en: SiteContent = {
     lead:
       'I build internal systems, automation and customer-facing products for companies that have outgrown spreadsheets or are tired of bending to a vendor.',
     support:
-      'AI has made custom software fast to build. Experience in banking, high-load systems and IoT is what makes it safe to rely on.',
+      'With AI, I build these systems quickly. I learned to make them reliable at a bank, at an email service with millions of users, and in IoT.',
     primaryCta: 'Describe your task',
     secondaryCta: 'See the work',
     photoAlt: 'Portrait of Aleksejs Kovaļovs',
@@ -49,7 +49,7 @@ export const en: SiteContent = {
   },
   cases: {
     title: 'Systems I designed, built and launched.',
-    lead: 'Most of these are my own products, where I made every decision from the data model to the server. One was built for a client.',
+    lead: 'This is only part of my work: my own products and software built for clients. Many client and freelance projects are not shown, so ask if you are looking for something close to your task.',
     shotAlts: {
       catalog: '4m.lv page with the largest companies in Latvia',
       invoice: '4m.lv invoice form with a preview',
@@ -106,7 +106,7 @@ export const en: SiteContent = {
       ari: {
         title: 'Ari CRM',
         kind: 'CRM with access for AI agents',
-        problem: 'Contact history sits in a vendor’s cloud, and AI assistants cannot use it safely.',
+        problem: 'A typical CRM keeps your contact history in someone else’s cloud, and it is hard to connect an AI assistant to it safely.',
         built: 'A self-hosted CRM with a full change history, plugins, an open API and an MCP server that AI agents can connect to.',
         result: 'The source code is public and documented. The owner decides where the data lives and which agents see it.'
       },
@@ -120,7 +120,7 @@ export const en: SiteContent = {
       automation: {
         title: 'Private automation',
         kind: 'Local AI and integrations',
-        problem: 'Mail, documents, sensors and services each live separately, and some of that data should never leave the building.',
+        problem: 'Mail, documents and sensors usually have no connection to each other, and few people want to send private data to someone else’s cloud to link them.',
         built: 'Mail triage with a chat bot, data pipelines from many sources into one database, and computer vision that runs entirely on a local machine.',
         result: 'In daily use on my own servers. The code is private; I can walk you through the approach.'
       }
@@ -173,7 +173,7 @@ export const en: SiteContent = {
     notLead: 'Fast development does not make every system worth owning.',
     notItems: [
       'A ready product already covers almost everything you need at a fair price.',
-      'It is accounting, payments or another regulated area. There I connect to a proven system.',
+      'You need accounting or online payments. Writing those from scratch is risky and expensive. It is better to take a ready product, and I will connect it to your system.',
       'The process itself is not agreed yet. Software would only fix the confusion in place.'
     ]
   },

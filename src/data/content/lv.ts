@@ -25,7 +25,7 @@ export const lv: SiteContent = {
     lead:
       'Veidoju iekšējās sistēmas, automatizāciju un risinājumus klientiem. Strādāju uzņēmumiem, kuriem ar Excel tabulām vairs nepietiek vai kuriem apnicis pielāgoties piegādātājam.',
     support:
-      'Pateicoties mākslīgajam intelektam, savu programmatūru tagad var izveidot ātri. Paļauties uz to ļauj pieredze bankā, augstas slodzes sistēmās un IoT.',
+      'Ar mākslīgo intelektu šādas sistēmas izveidoju ātri. Bet to, ko nozīmē uzticamība, iemācījos bankā, e-pasta servisā ar miljoniem lietotāju un IoT jomā.',
     primaryCta: 'Aprakstīt uzdevumu',
     secondaryCta: 'Apskatīt darbus',
     photoAlt: 'Alekseja Kovaļova portrets',
@@ -49,7 +49,7 @@ export const lv: SiteContent = {
   },
   cases: {
     title: 'Sistēmas, ko esmu projektējis, izstrādājis un palaidis.',
-    lead: 'Lielākoties tie ir mani paša produkti, kuros visus lēmumus pieņēmu es: no datu modeļa līdz serverim. Viena sistēma ir izstrādāta pēc pasūtījuma.',
+    lead: 'Šeit ir tikai daļa darbu: mani produkti un izstrāde pēc pasūtījuma. Daudzi pasūtījumi un ārštata projekti šeit nav iekļauti, tāpēc jautājiet, ja meklējat ko līdzīgu savam uzdevumam.',
     shotAlts: {
       catalog: '4m.lv lapa ar Latvijas lielākajiem uzņēmumiem',
       invoice: '4m.lv rēķina veidlapa ar priekšskatījumu',
@@ -104,7 +104,7 @@ export const lv: SiteContent = {
       ari: {
         title: 'Ari CRM',
         kind: 'CRM ar piekļuvi MI aģentiem',
-        problem: 'Kontaktu vēsture glabājas piegādātāja mākonī, un MI palīgi nevar ar to droši strādāt.',
+        problem: 'Parasta CRM glabā kontaktu vēsturi svešā mākonī, un droši pieslēgt tai MI palīgu ir grūti.',
         built: 'CRM uz sava servera: pilna izmaiņu vēsture, spraudņi, atvērts API un MCP serveris, kam var pieslēgties MI aģenti.',
         result: 'Pirmkods un dokumentācija ir publiski pieejami. Īpašnieks pats izlemj, kur glabājas dati un kuri aģenti tos redz.'
       },
@@ -118,7 +118,7 @@ export const lv: SiteContent = {
       automation: {
         title: 'Privāta automatizācija',
         kind: 'Lokāls MI un integrācijas',
-        problem: 'E-pasts, dokumenti, sensori un servisi nav savstarpēji saistīti, bet daļai datu vispār nevajadzētu pamest ēku.',
+        problem: 'Parasti e-pasts, dokumenti un sensori nav savstarpēji saistīti, bet sūtīt privātus datus uz svešu mākoni, lai tos savienotu, negribas.',
         built: 'E-pasta apstrāde ar tērzēšanas botu, datu vākšana no daudziem avotiem vienā datubāzē un datorredze, kas pilnībā darbojas uz lokāla datora.',
         result: 'Katru dienu darbojas uz maniem serveriem. Kods ir slēgts, bet pieeju varu parādīt un izskaidrot.'
       }
@@ -171,7 +171,7 @@ export const lv: SiteContent = {
     notLead: 'Pat ja programmatūru var izveidot ātri, ne katru sistēmu ir vērts turēt savā īpašumā.',
     notItems: [
       'Gatavs produkts par saprātīgu cenu jau nosedz gandrīz visu vajadzīgo.',
-      'Tā ir grāmatvedība, maksājumi vai cita regulēta joma. Šeit es pieslēdzos pārbaudītai sistēmai.',
+      'Jums vajadzīga grāmatvedība vai maksājumu pieņemšana. Rakstīt to no nulles ir riskanti un dārgi. Labāk izvēlēties gatavu programmu, un es to savienošu ar jūsu sistēmu.',
       'Par pašu procesu vēl nav vienošanās. Programmatūra tikai nostiprinātu neskaidrību.'
     ]
   },
