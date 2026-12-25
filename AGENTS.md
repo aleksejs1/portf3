@@ -21,7 +21,7 @@ The reader is a business owner or manager, not a recruiter. The site answers: wh
 
 ## 2. Technical Stack & Architectural Constraints
 
-- **Astro 5 (`output: "static"`):**
+- **Astro 7 (`output: "static"`):**
   - Keep the site **Zero-JS by default**. Only use client scripts for essential progressive enhancements (mobile menu, theme switch, email copy).
   - Do not introduce heavy client frameworks (React, Vue) unless explicitly requested.
 

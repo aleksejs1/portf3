@@ -2,7 +2,7 @@
 
 ## Project Overview
 Trilingual site (EN `/`, LV `/lv/`, RU `/ru/`) of **Aleksejs Kovaļovs**, who builds custom software that companies own.  
-Tech Stack: Astro 5, Tailwind CSS, TypeScript, Sharp (image optimization).
+Tech Stack: Astro 7, Tailwind CSS, TypeScript, Sharp (image optimization).
 
 ## Development Commands
 - `npm run dev`: Start local Astro development server at `http://localhost:4321`.
