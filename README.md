@@ -1,9 +1,9 @@
 # kovalovs.lv
 
 > **Site of Aleksejs Kovaļovs: custom software that companies own.** English, Latvian and Russian.  
-> Built with **Astro 5**, **Tailwind CSS**, and **TypeScript**.
+> Built with **Astro 7**, **Tailwind CSS**, and **TypeScript**.
 
-[![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE.svg?style=flat&logo=astro&logoColor=white)](https://astro.build)
+[![Astro](https://img.shields.io/badge/Astro-7.x-BC52EE.svg?style=flat&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6.svg?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success.svg?style=flat&logo=lighthouse&logoColor=white)](https://pagespeed.web.dev/)
@@ -18,7 +18,7 @@ The site speaks to business owners: which problems custom software solves, what 
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [Astro 5](https://astro.build) (Zero-JS static generation by default)
+- **Framework:** [Astro 7](https://astro.build) (Zero-JS static generation by default)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com)
 - **Language:** [TypeScript](https://www.typescriptlang.org) (Strict mode)
 - **Icons:** [Lucide Astro](https://lucide.dev)
@@ -29,7 +29,7 @@ The site speaks to business owners: which problems custom software solves, what 
 ## 🚀 Quick Start (Development & Build)
 
 ### Prerequisites
-- **Node.js:** v18.17+, v20+, or v22+
+- **Node.js:** v22.23.4+ (required by Astro 7)
 - **Package Manager:** `npm` (or `pnpm` / `bun`)
 
 ### 1. Installation
@@ -108,6 +108,7 @@ portf3/
 │   └── pages/                    # index, lv/, ru/, cv
 ├── astro.config.mjs              # Astro configuration
 ├── tailwind.config.mjs           # Tailwind theme configuration
+├── postcss.config.mjs            # Runs Tailwind and Autoprefixer
 ├── tsconfig.json                 # TypeScript strict configuration
 ├── AGENTS.md                     # Agentic AI guidelines & codebase rules
 ├── CLAUDE.md                     # Claude Code CLI context & instructions

@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,9 +8,12 @@ export default defineConfig({
     '/cv2': '/cv/',
     '/cv3': '/cv/',
   },
-  integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
-  ],
+  // Keep the spaces between inline elements: the Astro 7 default ('jsx') strips them.
+  compressHTML: true,
+  vite: {
+    build: {
+      // Vite's default browsers. Astro targets only the latest ones, which drops vendor prefixes.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
+  },
 });
